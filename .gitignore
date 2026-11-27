@@ -1,0 +1,8 @@
+HIGGSFIELD-PROMPTS.md
+
+# Not part of the published site: working backups and preview settings, and the commercial offer for the client
+.claude/
+documenti/
+*.zip
+.impeccable/
+progetto-benessere-site/

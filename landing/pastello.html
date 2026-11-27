@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progetto Benessere · La pelle da vicino</title>
+<meta name="description" content="Estetica dermatologica a Milano. Sei segni della pelle visti da vicino e, per ognuno, come li trattiamo.">
+<meta name="theme-color" content="#f6cdb0">
+<link rel="preload" as="image" href="../images/landing/macro-hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cocoa:#4a2b1e; --cocoa-2:#6d4a3b; --cream:#fff7f0; --white:#fffdfb;
+  --pesca:#fde3d2; --rosa:#fbdde1; --burro:#fbefcb; --salvia:#e1ecda; --lilla:#eae2f4; --celeste:#dbebf5;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --body:"Figtree","Avenir Next",system-ui,sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:40px;-webkit-text-size-adjust:100%;scrollbar-color:#e3b79c var(--cream)}
+body{margin:0;font-family:var(--body);color:var(--cocoa);background:var(--cream);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:#f9c9d0;color:var(--cocoa)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cocoa);outline-offset:4px;border-radius:12px}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+h1,h2{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:300;letter-spacing:-.025em}
+h1 em,h2 em{font-style:italic;font-weight:300}
+
+/* ---------- floating bar ---------- */
+.bar{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:7px 7px 7px 22px;border-radius:999px;background:rgba(255,247,240,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(74,43,30,.35);white-space:nowrap}
+.bar__name{font-family:var(--display);font-variation-settings:"SOFT" 100;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.bar__name em{font-style:italic}
+.bar__cta{font-size:14px;font-weight:600;text-decoration:none;background:var(--cocoa);color:var(--cream);padding:9px 18px;border-radius:999px;transition:transform .35s var(--ease),background-color .2s}
+.bar__cta:hover{transform:translateY(-1px) scale(1.03);background:#3a2016}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:620px;background:#f1c4a0;overflow:hidden}
+.stage{position:absolute;inset:0;overflow:hidden}
+.canvas{position:absolute;left:50%;top:50%;width:max(100vw,calc(100svh * 16 / 9));min-width:calc(620px * 16 / 9);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.canvas>img{width:100%;height:100%;object-fit:cover}
+.hero__title{position:absolute;inset:0 0 auto 0;padding:clamp(92px,12svh,140px) 22px 0;text-align:center;pointer-events:none;z-index:2}
+.hero__title h1{font-size:clamp(3rem,7.6vw,6rem);line-height:.98;text-wrap:balance}
+.hero__title p{margin-top:16px;font-size:clamp(1rem,1.4vw,1.2rem);font-weight:500;color:var(--cocoa-2)}
+.hero__hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;font-family:var(--hand);font-size:24px;line-height:1;color:var(--cocoa);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hero__hint svg{width:22px;height:22px;animation:nudge 2.6s var(--ease) infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero__hint .m{display:none}
+
+/* ---------- annotations, drawn by hand ---------- */
+.marks{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(90,42,16,.3))}
+.ring,.lead{fill:none;stroke:#fffdfb;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.ring{stroke-width:4.5;transition:stroke-dashoffset 1.3s var(--ease) calc(var(--o,0) * 190ms + 350ms)}
+.lead{stroke-width:3.5;transition:stroke-dashoffset .55s var(--ease) calc(var(--o,0) * 190ms + 1250ms)}
+.is-in .ring,.is-in .lead{stroke-dashoffset:0}
+.tag{position:absolute;z-index:3;white-space:nowrap;text-decoration:none;font-family:var(--hand);font-weight:600;font-size:clamp(24px,2.2vw,34px);line-height:1;color:var(--cocoa);opacity:0;transition:opacity .7s var(--ease) calc(var(--o,0) * 190ms + 1500ms)}
+.is-in .tag,.c-fig.is-in .tag{opacity:1}
+.tag span{display:block;padding:4px 6px;background:linear-gradient(var(--cocoa),var(--cocoa)) left 6px bottom 2px/0 2px no-repeat;transition:background-size .5s var(--ease),transform .4s var(--ease)}
+a.tag:hover span{background-size:calc(100% - 12px) 2px;transform:rotate(-1.5deg)}
+.tag[data-side="r"]{transform:translate(8px,-50%) rotate(-2deg)}
+.tag[data-side="l"]{transform:translate(calc(-100% - 8px),-50%) rotate(-2deg)}
+.tag[data-side="t"]{transform:translate(-50%,calc(-100% - 4px)) rotate(-2deg)}
+.tag[data-side="b"]{transform:translate(-50%,4px) rotate(-2deg)}
+
+/* ---------- index ---------- */
+.intro{position:relative;z-index:1;margin-top:-44px;border-radius:44px 44px 0 0;background:var(--cream);padding:clamp(84px,11vw,150px) 24px clamp(100px,12vw,160px);text-align:center}
+.intro h2{max-width:16ch;margin-inline:auto;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1.04;text-wrap:balance}
+.intro p{max-width:50ch;margin:24px auto 0;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--cocoa-2);text-wrap:pretty}
+.index{margin:44px auto 0;max-width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.index a{display:block;text-decoration:none;font-weight:500;font-size:16px;padding:12px 22px;border-radius:999px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.index a:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 12px 22px -12px rgba(74,43,30,.45)}
+.index li:nth-child(1) a{background:var(--pesca)}.index li:nth-child(2) a{background:var(--rosa)}.index li:nth-child(3) a{background:var(--burro)}
+.index li:nth-child(4) a{background:var(--salvia)}.index li:nth-child(5) a{background:var(--lilla)}.index li:nth-child(6) a{background:var(--celeste)}
+
+/* ---------- concern: soft sheets stacked on each other ---------- */
+.concern{position:relative;margin-top:-44px;border-radius:44px 44px 0 0;padding:clamp(72px,9vw,130px) 0 clamp(120px,13vw,180px);background:var(--tint)}
+.concern--cicatrici{--tint:var(--pesca)}.concern--rughe{--tint:var(--rosa)}.concern--discromie{--tint:var(--burro)}
+.concern--smagliature{--tint:var(--salvia)}.concern--rigenerazione{--tint:var(--lilla)}.concern--collagene{--tint:var(--celeste)}
+.c-head,.c-fig,.c-body{width:min(1160px,100% - 48px);margin-inline:auto}
+.c-head{display:grid;gap:14px}
+.c-head h2{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:.98;text-wrap:balance}
+.c-lead{max-width:44ch;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.45;color:var(--cocoa-2);text-wrap:pretty}
+.is-flip .c-head{text-align:right;justify-items:end}
+.c-fig{position:relative;margin-top:clamp(34px,4vw,56px)}
+.shot{position:relative;border-radius:clamp(26px,3.4vw,48px);overflow:hidden;background:#f1c4a0;box-shadow:0 34px 60px -34px rgba(74,43,30,.5);transform:rotate(-.6deg);transition:transform 1.4s var(--ease)}
+.is-flip .shot{transform:rotate(.6deg)}
+.c-fig.is-in .shot{transform:none}
+.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.c-fig .tag{left:var(--x);top:var(--y);font-size:clamp(26px,2.9vw,42px)}
+.c-body{margin-top:clamp(40px,5vw,72px);display:grid;gap:40px}
+.c-text h3{font-family:var(--display);font-variation-settings:"SOFT" 100;font-style:italic;font-weight:400;font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.c-text h3:not(:first-child){margin-top:32px}
+.c-text p{margin-top:8px;max-width:60ch;color:var(--cocoa-2);text-wrap:pretty}
+.c-tech{display:flex;flex-wrap:wrap;gap:8px}
+.c-tech li{font-size:15px;font-weight:500;padding:8px 16px;border-radius:999px;background:rgba(255,253,251,.75)}
+.c-spec{margin-top:22px}
+.c-spec>div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-bottom:1.5px dashed rgba(74,43,30,.28)}
+.c-spec dt{font-size:14px;color:var(--cocoa-2)}
+.c-spec dd{font-family:var(--display);font-variation-settings:"SOFT" 100;font-size:19px;line-height:1.3}
+.c-links{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.btn{display:inline-block;text-decoration:none;background:var(--cocoa);color:var(--cream);font-weight:600;font-size:16px;padding:14px 26px;border-radius:999px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-color .2s}
+.btn:hover{transform:translateY(-2px);background:#3a2016;box-shadow:0 14px 24px -14px rgba(74,43,30,.7)}
+.btn:active{transform:translateY(0) scale(.98)}
+.more{font-weight:500;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:rgba(74,43,30,.4);transition:text-decoration-color .2s}
+.more:hover{text-decoration-color:var(--cocoa)}
+@media (min-width:900px){
+  .c-body{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:96px}
+  .is-flip .c-body{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .is-flip .c-text{order:2}
+}
+
+/* ---------- closing ---------- */
+.close{position:relative;z-index:1;margin-top:-44px;border-radius:44px 44px 0 0;min-height:92svh;display:grid;place-items:center;text-align:center;padding:120px 24px;overflow:hidden;background:#f1c4a0}
+.close>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.close__in{position:relative;max-width:820px}
+.close h2{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1;text-wrap:balance}
+.close p{margin:22px auto 0;max-width:44ch;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--cocoa-2)}
+.close .btn{margin-top:30px}
+.close address{margin-top:34px;font-style:normal;font-size:15px}
+.close address a{text-underline-offset:4px}
+.foot{padding:24px;font-size:13px;color:var(--cocoa-2);text-align:center;background:var(--cream)}
+.foot a{text-underline-offset:3px}
+
+/* ---------- small screens ---------- */
+@media (max-width:760px){
+  .stage{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .stage::-webkit-scrollbar{display:none}
+  .canvas{position:relative;left:0;top:0;transform:none;height:100%;width:auto;min-width:0}
+  .hero__hint{bottom:64px}
+  .hero__hint .d{display:none}.hero__hint .m{display:inline}
+  .hero__hint svg{transform:rotate(-90deg);animation:none}
+  .intro,.concern,.close{border-radius:30px 30px 0 0;margin-top:-30px}
+  .is-flip .c-head{text-align:left;justify-items:start}
+  .c-fig .tag{position:static;display:block;transform:rotate(-1.5deg)!important;margin-top:14px;white-space:normal;font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+}
+</style>
+</head>
+<body data-stroke="hand">
+
+<nav class="bar" aria-label="Principale">
+  <a class="bar__name" href="#top">Progetto <em>Benessere</em></a>
+  <a class="bar__cta" href="/book/">Prenota</a>
+</nav>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="stage">
+      <div class="canvas" data-hero-canvas>
+        <img src="../images/landing/macro-hero.jpg" width="1920" height="1080" alt="Macro di pelle con sei segni cerchiati a mano: macchie, piccole cicatrici, linee sottili, smagliature, zone spente e perdita di tono" fetchpriority="high">
+      </div>
+    </div>
+    <div class="hero__title">
+      <h1 id="hero-t">Progetto <em>Benessere</em></h1>
+      <p>Estetica dermatologica a Milano</p>
+    </div>
+    <a class="hero__hint" href="#intro">
+      <span class="d">scegli un segno, o scorri</span><span class="m">trascina la pelle, tocca un segno</span>
+      <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5c2.2 2 3.9 3.800 6 6.300 2-2.600 3.800-4.400 6-6.300"/></svg>
+    </a>
+  </section>
+
+  <section class="intro" id="intro">
+    <h2>Ogni segno ha una storia, <em>e un modo gentile per trattarlo.</em></h2>
+    <p>Sei segni che la pelle può portare, visti da vicino. Per ognuno ti diciamo a chi è rivolto il trattamento, come lavoriamo e cosa aspettarti.</p>
+    <ul class="index" data-concern-nav></ul>
+  </section>
+
+  <div data-concerns></div>
+
+  <section class="close" aria-labelledby="close-t">
+    <img src="../images/landing/macro-pelle-sana.jpg" width="1920" height="1080" loading="lazy" alt="">
+    <div class="close__in">
+      <h2 id="close-t">Si comincia <em>guardando la pelle</em> insieme.</h2>
+      <p>Una consulenza di circa trenta minuti, prima di qualsiasi trattamento, per decidere da dove partire.</p>
+      <a class="btn" href="/book/">Prenota una consulenza</a>
+      <address>Corso di Porta Nuova 2, 20121 Milano · <a href="tel:+390262690158">02 6269 0158</a></address>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Progetto Benessere, Estetica Dermatologica · <a href="/">Torna al sito</a></footer>
+
+<script src="landing.js"></script>
+</body>
+</html>
