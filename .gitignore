@@ -6,3 +6,4 @@ documenti/
 *.zip
 .impeccable/
 progetto-benessere-site/
+.DS_Store
