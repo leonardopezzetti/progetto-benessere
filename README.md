@@ -19,4 +19,11 @@ Website Max usa indirizzi che partono da `/`, quindi va servito con la sua carte
     cd website-max
     python3 -m http.server 4173
 
-e poi http://localhost:4173/ . Per lo stesso motivo non funziona se aperto da una sottocartella (ad esempio con GitHub Pages di questo repository): va pubblicato alla radice di un dominio. Stato, limiti e diritti delle immagini sono descritti in [`website-max/README.md`](website-max/README.md).
+e poi http://localhost:4173/ . Per lo stesso motivo non funziona se aperto da una sottocartella (ad esempio con GitHub Pages di questo repository): va pubblicato alla radice di un dominio. Online è pubblicato dal repository `leonardopezzetti.github.io`: https://leonardopezzetti.github.io/ . Stato, limiti e diritti delle immagini sono descritti in [`website-max/README.md`](website-max/README.md).
+
+## Online (GitHub Pages)
+
+- Website Max: https://leonardopezzetti.github.io/
+- Website Minimal: https://leonardopezzetti.github.io/progetto-benessere/website-minimal/
+- Website Sketch: https://leonardopezzetti.github.io/progetto-benessere/website-sketch/
+- Pagina di partenza: https://leonardopezzetti.github.io/progetto-benessere/
